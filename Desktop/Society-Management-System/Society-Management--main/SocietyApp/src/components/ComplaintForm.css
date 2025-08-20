@@ -1,0 +1,475 @@
+.complaint-form-page {
+  min-height: 100vh;
+  padding: 2rem 0;
+}
+
+.complaint-form-page::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.9);
+  z-index: 1;
+}
+
+.complaint-form-card {
+  position: relative;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.95);
+  border: none;
+  border-radius: 15px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s ease;
+}
+
+.complaint-form-card:hover {
+  transform: translateY(-5px);
+}
+
+.complaint-form-card h2 {
+  color: #2c3e50;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+.complaint-form-card p {
+  color: #718096;
+  font-size: 1.1rem;
+}
+
+.form-label {
+  color: #34495e;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.form-label svg {
+  color: #4299e1;
+  font-size: 1.1rem;
+}
+
+.form-control,
+.form-select {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 0.75rem;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #3498db;
+  box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+}
+
+.form-control::placeholder {
+  color: #a0aec0;
+  font-size: 0.95rem;
+}
+
+textarea.form-control {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.submit-button {
+  background: #3498db;
+  border: none;
+  padding: 0.75rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.submit-button:hover {
+  background: #2980b9;
+  transform: translateY(-2px);
+}
+
+.cancel-button {
+  background: #95a5a6;
+  border: none;
+  padding: 0.75rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.cancel-button:hover {
+  background: #7f8c8d;
+  transform: translateY(-2px);
+}
+
+/* Complaints List Styles */
+.complaints-list-card {
+  background: rgba(255, 255, 255, 0.95);
+  border: none;
+  border-radius: 15px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  margin-top: 2rem;
+}
+
+.complaints-list-card h3 {
+  color: #2c3e50;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+.table {
+  margin-bottom: 0;
+}
+
+.table th {
+  border-top: none;
+  color: #34495e;
+  font-weight: 600;
+  padding: 1rem;
+}
+
+.table td {
+  padding: 1rem;
+  vertical-align: middle;
+}
+
+/* Status Badge Styles */
+.status-badge {
+  padding: 0.35rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.status-badge.pending {
+  background-color: #ffeaa7;
+  color: #d35400;
+}
+
+.status-badge.resolved {
+  background-color: #55efc4;
+  color: #00b894;
+}
+
+.status-badge.in-progress {
+  background-color: #81ecec;
+  color: #00cec9;
+}
+
+/* Action Buttons */
+.btn-outline-primary,
+.btn-outline-danger {
+  padding: 0.4rem 0.6rem;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-primary:hover {
+  background-color: #3498db;
+  border-color: #3498db;
+  transform: translateY(-2px);
+}
+
+.btn-outline-danger:hover {
+  background-color: #e74c3c;
+  border-color: #e74c3c;
+  transform: translateY(-2px);
+}
+
+/* Modal Styles */
+.modal-content {
+  border: none;
+  border-radius: 15px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.modal-header {
+  border-bottom: 1px solid #e0e0e0;
+  padding: 1.5rem;
+}
+
+.modal-body {
+  padding: 1.5rem;
+}
+
+.modal-footer {
+  border-top: 1px solid #e0e0e0;
+  padding: 1.5rem;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .complaint-form-page {
+    padding: 1rem;
+  }
+
+  .complaint-form-card,
+  .complaints-list-card {
+    margin: 0;
+  }
+
+  .table {
+    font-size: 0.9rem;
+  }
+
+  .status-badge {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.complaint-form-card,
+.complaints-list-card {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4299e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3182ce;
+}
+
+.complaint-responsive-wrapper {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 16px;
+  box-sizing: border-box;
+}
+
+.complaint-columns {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+.complaint-form-section, .complaints-list-section {
+  flex: 1 1 0;
+  min-width: 320px;
+}
+
+.complaint-form-card, .complaints-list-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  padding: 32px 24px;
+  margin-bottom: 24px;
+  border: 1px solid #e0e0e0;
+}
+
+.complaint-form-card h2,
+.complaints-list-card h3 {
+  margin-bottom: 24px;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-label {
+  font-weight: 500;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #34495e;
+}
+
+.form-select,
+.complaint-dropdown {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  font-size: 1rem;
+  background: #f9f9f9;
+  color: #2c3e50;
+  appearance: none;
+  overflow: visible;
+  white-space: normal;
+}
+
+.complaint-dropdown option {
+  white-space: normal;
+  padding: 8px 12px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  font-size: 1rem;
+  background: #f9f9f9;
+  color: #2c3e50;
+  resize: vertical;
+}
+
+.button-group {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.submit-button {
+  background: linear-gradient(90deg, #3498db 0%, #6dd5fa 100%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(52,152,219,0.08);
+  transition: background 0.2s, transform 0.2s;
+}
+.submit-button:hover {
+  background: linear-gradient(90deg, #2980b9 0%, #3498db 100%);
+  transform: translateY(-2px) scale(1.03);
+}
+
+.cancel-button {
+  background: #f5f6fa;
+  color: #7f8c8d;
+  border: 1px solid #dfe4ea;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.cancel-button:hover {
+  background: #e0e0e0;
+  color: #2c3e50;
+}
+
+.complaints-list-card {
+  margin-top: 0;
+}
+
+.complaints-table-wrapper {
+  overflow-x: auto;
+}
+
+.complaints-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.complaints-table th, .complaints-table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid #e0e0e0;
+  text-align: left;
+}
+.complaints-table th {
+  background: #f5f7fa;
+  font-weight: 600;
+  color: #34495e;
+}
+
+.status-badge {
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-transform: capitalize;
+  background: #e3eafc;
+  color: #2c3e50;
+  display: inline-block;
+}
+.status-badge.pending {
+  background-color: #ffeaa7;
+  color: #d35400;
+}
+.status-badge.resolved {
+  background-color: #55efc4;
+  color: #00b894;
+}
+.status-badge.in-progress {
+  background-color: #81ecec;
+  color: #00cec9;
+}
+
+.btn-outline-primary,
+.btn-outline-danger {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  background: #fff;
+  color: #3498db;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+  margin-right: 4px;
+}
+.btn-outline-primary:hover {
+  background: #3498db;
+  color: #fff;
+  transform: translateY(-2px);
+}
+.btn-outline-danger {
+  color: #e74c3c;
+}
+.btn-outline-danger:hover {
+  background: #e74c3c;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* Responsive Styles */
+@media (max-width: 900px) {
+  .complaint-columns {
+    flex-direction: column;
+    gap: 24px;
+  }
+  .complaint-form-section, .complaints-list-section {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .complaint-form-card, .complaints-list-card {
+    padding: 16px 6px;
+  }
+  .complaint-responsive-wrapper {
+    padding: 8px 2px;
+  }
+  .form-label {
+    font-size: 1rem;
+  }
+  .submit-button, .cancel-button {
+    font-size: 1rem;
+    padding: 10px 12px;
+  }
+}
